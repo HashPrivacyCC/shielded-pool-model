@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   InvalidNoteError,
+  MAX_ASSET_ID,
+  MAX_BLINDING,
+  MAX_NOTE_VALUE,
+  assertValidNote,
   commitment,
   deriveOwnerKey,
   hashDomain,
@@ -93,5 +97,31 @@ describe("nullifier", () => {
 
   it("rejects a bad leaf index", () => {
     expect(() => nullifier(makeNote(1n), ALICE_KEY, -1)).toThrow(RangeError);
+  });
+});
+
+describe("note bounds", () => {
+  it("accepts the largest value, asset id and blinding", () => {
+    const n = {
+      value: MAX_NOTE_VALUE,
+      assetId: MAX_ASSET_ID,
+      ownerKey: deriveOwnerKey(ALICE_KEY),
+      blinding: MAX_BLINDING,
+    };
+    expect(() => assertValidNote(n)).not.toThrow();
+    expect(isHash(commitment(n))).toBe(true);
+  });
+
+  it("accepts asset id 0 and rejects one past each upper bound", () => {
+    const n = makeNote(1n);
+    expect(() => assertValidNote({ ...n, assetId: 0n })).not.toThrow();
+    expect(() => assertValidNote({ ...n, value: MAX_NOTE_VALUE + 1n })).toThrow(InvalidNoteError);
+    expect(() => assertValidNote({ ...n, assetId: MAX_ASSET_ID + 1n })).toThrow(InvalidNoteError);
+    expect(() => assertValidNote({ ...n, blinding: MAX_BLINDING + 1n })).toThrow(InvalidNoteError);
+  });
+
+  it("rejects a value that is not a bigint", () => {
+    const n = makeNote(1n);
+    expect(() => assertValidNote({ ...n, value: 5 as unknown as bigint })).toThrow(InvalidNoteError);
   });
 });
