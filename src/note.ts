@@ -24,6 +24,11 @@ export const MAX_NOTE_VALUE = (1n << 64n) - 1n;
 export const MAX_ASSET_ID = (1n << 64n) - 1n;
 export const MAX_BLINDING = (1n << 256n) - 1n;
 
+/**
+ * Throws `InvalidNoteError` unless every field is inside its range: value from
+ * 1 to `MAX_NOTE_VALUE`, asset id from 0 to `MAX_ASSET_ID`, a well formed owner
+ * key and a blinding from 0 to `MAX_BLINDING`.
+ */
 export function assertValidNote(note: Note): void {
   if (typeof note.value !== "bigint" || note.value <= 0n || note.value > MAX_NOTE_VALUE) {
     throw new InvalidNoteError("value must be a bigint from 1 to 2^64 - 1");
@@ -49,6 +54,7 @@ export function deriveNullifierKey(spendingKey: Hash): Hash {
   return hashDomain(DOMAINS.nullifierKey, spendingKey);
 }
 
+/** Commitment of a note. Throws `InvalidNoteError` first if the note is out of range. */
 export function commitment(note: Note): Commitment {
   assertValidNote(note);
   return hashDomain(DOMAINS.commitment, note.value, note.assetId, note.ownerKey, note.blinding);
