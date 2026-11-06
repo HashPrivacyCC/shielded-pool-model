@@ -269,3 +269,36 @@ describe("tree properties across depths", () => {
     expect(t.isKnownRoot(t.root())).toBe(true);
   });
 });
+
+describe("insert order and determinism", () => {
+  it("gives the same root for the same leaves in the same order", () => {
+    const a = new MerkleTree({ depth: 5 });
+    const b = new MerkleTree({ depth: 5 });
+    for (let i = 0; i < 6; i++) {
+      a.insert(leaf(i));
+      b.insert(leaf(i));
+    }
+    expect(a.root()).toBe(b.root());
+  });
+
+  it("gives a different root when two leaves are swapped", () => {
+    const a = new MerkleTree({ depth: 5 });
+    const b = new MerkleTree({ depth: 5 });
+    a.insert(leaf(1));
+    a.insert(leaf(2));
+    b.insert(leaf(2));
+    b.insert(leaf(1));
+    expect(a.root()).not.toBe(b.root());
+  });
+
+  it("changes the root on every insert", () => {
+    const tree = new MerkleTree({ depth: 4 });
+    const seen = new Set<Hash>([tree.root()]);
+    for (let i = 0; i < 8; i++) {
+      tree.insert(leaf(i));
+      seen.add(tree.root());
+    }
+    expect(seen.size).toBe(9);
+  });
+});
+
