@@ -24,18 +24,22 @@ export class AssociationSet {
     this.tree = new MerkleTree({ depth: options.depth ?? DEFAULT_DEPTH, rootHistorySize: 1 });
   }
 
+  /** Tree depth of the list. */
   get depth(): number {
     return this.tree.depth;
   }
 
+  /** Number of distinct entries added so far. */
   get size(): number {
     return this.tree.size;
   }
 
+  /** Current root. This is the value a curator publishes and a pool accepts. */
   root(): Hash {
     return this.tree.root();
   }
 
+  /** Whether a deposit commitment is on the list. */
   has(label: Commitment): boolean {
     return this.indexes.has(label);
   }
