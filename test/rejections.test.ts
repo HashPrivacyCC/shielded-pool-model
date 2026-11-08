@@ -80,3 +80,42 @@ describe("rejection codes", () => {
     expect(pool.size).toBe(size);
   });
 });
+
+describe("rejected requests leave the pool untouched", () => {
+  it("keeps the root, spent set and balance after a wrong key", () => {
+    const { pool, note, leafIndex } = setup();
+    const root = pool.root();
+    const balance = pool.balanceOf(1n);
+    const { request } = buildWithdrawRequest(pool, {
+      note,
+      leafIndex,
+      spendingKey: randomSecret(),
+      recipient: "r",
+      amount: 100n,
+      fee: 0n,
+    });
+    expect(codeOf(() => pool.withdraw(request))).toBe("WRONG_KEY");
+    expect(pool.root()).toBe(root);
+    expect(pool.nullifierCount).toBe(0);
+    expect(pool.balanceOf(1n)).toBe(balance);
+  });
+
+  it("keeps the root and spent set after a stale root", () => {
+    const { pool, spendingKey, note, leafIndex } = setup(2);
+    const { request } = buildWithdrawRequest(pool, { note, leafIndex, spendingKey, recipient: "r", amount: 100n, fee: 0n });
+    for (let i = 0; i < 3; i++) pool.deposit(filler());
+    const root = pool.root();
+    expect(codeOf(() => pool.withdraw(request))).toBe("STALE_ROOT");
+    expect(pool.root()).toBe(root);
+    expect(pool.nullifierCount).toBe(0);
+  });
+
+  it("allows the same note to be withdrawn after a rejected attempt", () => {
+    const { pool, spendingKey, note, leafIndex } = setup();
+    const bad = buildWithdrawRequest(pool, { note, leafIndex, spendingKey: randomSecret(), recipient: "r", amount: 100n, fee: 0n });
+    expect(codeOf(() => pool.withdraw(bad.request))).toBe("WRONG_KEY");
+    const good = buildWithdrawRequest(pool, { note, leafIndex, spendingKey, recipient: "r", amount: 100n, fee: 0n });
+    expect(codeOf(() => pool.withdraw(good.request))).toBeNull();
+  });
+});
+
