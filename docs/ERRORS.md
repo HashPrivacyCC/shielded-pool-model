@@ -24,6 +24,8 @@ Every rule the pool enforces maps to one error class and one `code`. All classes
 
 Check `err.code` rather than the class name or the message. Codes are part of the public API. Messages may change.
 
+A rejected withdrawal leaves the root, the spent set and the balances as they were, so the same note can be withdrawn again with a corrected request. A stale root is the common case: rebuild the request with `buildWithdrawRequest` and send it again.
+
 A few input checks outside a withdrawal, such as a malformed association root or a negative leaf index, throw a plain `RangeError` instead.
 
 ```ts
