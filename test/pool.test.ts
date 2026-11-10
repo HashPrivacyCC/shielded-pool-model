@@ -16,8 +16,11 @@ import {
   WrongKeyError,
   buildWithdrawRequest,
   commitment,
+  deriveOwnerKey,
   hashDomain,
   nullifier,
+  randomBlinding,
+  randomSecret,
   type WithdrawRequest,
 } from "../src/index.js";
 import { ALICE_KEY, ASSET, BOB_KEY, makeNote } from "./helpers.js";
@@ -467,3 +470,19 @@ describe("atomicity", () => {
     pool.withdraw(whole.request);
   });
 });
+
+describe("hasCommitment", () => {
+  it("is false before a deposit and true after, including for change notes", () => {
+    const pool = new Pool({ depth: 4 });
+    const spendingKey = randomSecret();
+    const note = { value: 100n, assetId: 1n, ownerKey: deriveOwnerKey(spendingKey), blinding: randomBlinding() };
+    expect(pool.hasCommitment(commitment(note))).toBe(false);
+    const { leafIndex } = pool.deposit(note);
+    expect(pool.hasCommitment(commitment(note))).toBe(true);
+    const { request, change } = buildWithdrawRequest(pool, { note, leafIndex, spendingKey, recipient: "r", amount: 40n, fee: 0n });
+    pool.withdraw(request);
+    expect(change).not.toBeNull();
+    expect(pool.hasCommitment(commitment(change!))).toBe(true);
+  });
+});
+

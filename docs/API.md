@@ -53,6 +53,7 @@ Everything is exported from `src/index.ts` (`dist/src/index.js` after `npm run b
 | `buildWithdrawRequest(pool, params)` | Wallet side: builds a request and the change note against the current root |
 | `pool.root()`, `pool.recentRoots()`, `pool.isKnownRoot(root)` | Tree views |
 | `pool.isSpent(nullifier)`, `pool.nullifierCount` | Spent set |
+| `pool.hasCommitment(commitment)` | Whether a commitment is already a leaf in the tree |
 | `pool.balanceOf(assetId)`, `pool.feesCollected(assetId)` | Public value held and fees paid out |
 | `pool.proveInclusion(leafIndex)` | Inclusion proof against the current root |
 | `pool.acceptAssociationRoot(root)`, `pool.retireAssociationRoot(root)`, `pool.isAssociationRootAccepted(root)` | Association roots the pool accepts |

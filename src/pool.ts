@@ -185,6 +185,11 @@ export class Pool {
     return this.associationRoots.has(root);
   }
 
+  /** Whether a commitment is already a leaf in the tree. */
+  hasCommitment(c: Commitment): boolean {
+    return this.known.has(c);
+  }
+
   /** The deposit commitment a note descends from, or `undefined` for a commitment not in the tree. */
   labelOf(c: Commitment): Commitment | undefined {
     return this.labels.get(c);
