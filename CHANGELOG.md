@@ -16,9 +16,14 @@ Versions describe the state of the model, not a deployed protocol.
 - Rejection code tests for a wrong key, a stale root, a root still inside the window and a replay.
 - `examples/rejections.ts` and the `example:rejections` npm script. It shows the error code returned for a wrong key, a stale root and a replayed request.
 
+- `Pool.hasCommitment(commitment)`, a read-only check for whether a commitment is already a leaf.
+- Note bounds tests, Merkle tree insert order tests and tests that a rejected withdrawal leaves the pool untouched.
+
 ### Changed
 
 - JSDoc on the pool and Merkle tree accessors. No behavior change.
+- JSDoc on note validation, `commitment` and the association set accessors. No behavior change.
+- `docs/ERRORS.md` says that a rejection leaves the root, the spent set and the balances as they were.
 
 ## [0.1.0] - 2026-10-28
 
