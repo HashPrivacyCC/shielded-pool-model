@@ -125,3 +125,14 @@ describe("note bounds", () => {
     expect(() => assertValidNote({ ...n, value: 5 as unknown as bigint })).toThrow(InvalidNoteError);
   });
 });
+
+describe("commitment inputs", () => {
+  it("changes when any one field of the note changes", () => {
+    const base = makeNote(10n);
+    const c = commitment(base);
+    expect(commitment({ ...base, value: base.value + 1n })).not.toBe(c);
+    expect(commitment({ ...base, assetId: base.assetId + 1n })).not.toBe(c);
+    expect(commitment({ ...base, blinding: base.blinding + 1n })).not.toBe(c);
+    expect(commitment({ ...base, ownerKey: deriveOwnerKey(BOB_KEY) })).not.toBe(c);
+  });
+});
