@@ -26,6 +26,7 @@ export const DOMAINS = {
   node: "murkprivacy.model.merkle.node.v1",
 } as const;
 
+/** True for a 64 character lowercase hex string. Anything else, including uppercase hex, is not a `Hash`. */
 export function isHash(value: unknown): value is Hash {
   return typeof value === "string" && HEX32.test(value);
 }
