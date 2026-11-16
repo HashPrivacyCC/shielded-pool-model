@@ -136,3 +136,11 @@ describe("commitment inputs", () => {
     expect(commitment({ ...base, ownerKey: deriveOwnerKey(BOB_KEY) })).not.toBe(c);
   });
 });
+
+describe("hashDomain domain bounds", () => {
+  it("rejects an empty domain and a domain longer than 255 bytes", () => {
+    expect(() => hashDomain("", 1n)).toThrow(RangeError);
+    expect(() => hashDomain("x".repeat(256), 1n)).toThrow(RangeError);
+    expect(isHash(hashDomain("x".repeat(255), 1n))).toBe(true);
+  });
+});
