@@ -41,3 +41,20 @@ try {
 ```
 
 `npm run example:rejections` prints the codes for a wrong key, a stale root and a replay.
+
+## Catching a rejection
+
+Every rejection is a `PoolError` with a stable `code`, so a caller can branch on the code instead of the message.
+
+```ts
+import { PoolError } from "../src/index.js";
+
+try {
+  pool.withdraw(request);
+} catch (e) {
+  if (e instanceof PoolError) console.log(e.code);
+  else throw e;
+}
+```
+
+A stale root is the one rejection a wallet should expect in normal use. Rebuild the request against the current root and try again.
