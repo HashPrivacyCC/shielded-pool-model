@@ -15,6 +15,7 @@
 | Merkle tree | A fixed-depth, append-only tree of commitments with precomputed zero hashes for empty positions |
 | Root | The hash at the top of the tree. Changes with every insert |
 | Root history window | The last N roots the pool still accepts. The current root counts |
+| Leaf index | The position of a commitment in the tree, counting from 0 in insertion order. The nullifier of a note depends on it |
 | Stale root | A root that has aged out of the window. A request built against it is rejected and must be rebuilt |
 | Inclusion proof | The leaf, its index and the sibling hashes from the leaf up to just below the root |
 | Witness | The private inputs of a withdrawal: the note, its position, the path, the spending key and the change note. The model hands them to the pool, a real pool would hide them behind a proof |
