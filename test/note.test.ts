@@ -144,3 +144,13 @@ describe("hashDomain domain bounds", () => {
     expect(isHash(hashDomain("x".repeat(255), 1n))).toBe(true);
   });
 });
+
+describe("nullifier inputs", () => {
+  it("depends on the leaf index and on the spending key", () => {
+    const note = makeNote(7n);
+    const n0 = nullifier(note, ALICE_KEY, 0);
+    expect(nullifier(note, ALICE_KEY, 1)).not.toBe(n0);
+    expect(nullifier(note, BOB_KEY, 0)).not.toBe(n0);
+    expect(nullifier(note, ALICE_KEY, 0)).toBe(n0);
+  });
+});
