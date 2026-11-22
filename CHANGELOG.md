@@ -19,10 +19,13 @@ Versions describe the state of the model, not a deployed protocol.
 - `Pool.hasCommitment(commitment)`, a read-only check for whether a commitment is already a leaf.
 - Note bounds tests, Merkle tree insert order tests and tests that a rejected withdrawal leaves the pool untouched.
 
+- Tests for what a commitment and a nullifier depend on, and for the domain length bounds of `hashDomain`.
+
 ### Changed
 
 - JSDoc on the pool and Merkle tree accessors. No behavior change.
 - JSDoc on note validation, `commitment` and the association set accessors. No behavior change.
+- JSDoc on `isHash`. Glossary entry for leaf index. `docs/ERRORS.md` shows how to catch a rejection.
 - `docs/ERRORS.md` says that a rejection leaves the root, the spent set and the balances as they were.
 
 ## [0.1.0] - 2026-10-28
