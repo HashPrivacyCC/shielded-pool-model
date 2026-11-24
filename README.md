@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MurkPrivacy/shielded-pool-model/actions/workflows/ci.yml/badge.svg)
 
-A small reference model of the note-based shielded pool described in the [Murk Privacy protocol spec](https://github.com/MurkPrivacy/protocol-spec). It has notes, commitments and nullifiers, a fixed-depth incremental Merkle tree with a root history window, a pool that supports deposits and partial withdrawals, and an optional association set, so the rules in the spec can be run, tested and argued about.
+A small reference model of the note-based shielded pool described in the [Murk Privacy protocol spec](https://github.com/MurkPrivacy/protocol-spec). Murk Privacy is the privacy layer of Elysium, the Kinetiq L2 for the Hyperliquid ecosystem, and its contracts keep this kind of pool state. It has notes, commitments and nullifiers, a fixed-depth incremental Merkle tree with a root history window, a pool that supports deposits and partial withdrawals, and an optional association set, so the rules in the spec can be run, tested and argued about.
 
 > **Research model. Not a working pool. Do not use with funds.** There are no real zero-knowledge proofs here. A proof is modeled as a set of checked predicates: the pool receives the private inputs (the witness) and checks the same statements a circuit would prove. Nothing is hidden. The hash is SHA-256 over domain-separated encodings, a stand-in for a circuit-friendly hash. This code holds no real keys and touches no network, RPC or wallet. Nothing here is audited or deployed. Parameters are placeholders.
 
