@@ -8,6 +8,7 @@ Versions describe the state of the model, not a deployed protocol.
 
 ### Added
 
+- Related repositories list in the README, linking the connections model.
 - Property-style Merkle tree tests across depths and positions.
 - Association set edge-case tests for capacity, evidence and root handling.
 - Pool accounting tests for assets, fees and chained partial withdrawals.

@@ -93,6 +93,12 @@ Taken from the spec: note, commitment, nullifier, nullifier key, Merkle tree, an
 - How association roots are published, curated and retired. The model only lets a pool accept and retire roots.
 - Data availability of encrypted note payloads is out of scope here and open in the spec.
 
+## Related repositories
+
+- [protocol-spec](https://github.com/MurkPrivacy/protocol-spec): the written design of Murk Privacy.
+- [xmr-swap-model](https://github.com/MurkPrivacy/xmr-swap-model): a research model of the HYPE and XMR atomic swap. Not a working swap.
+- [elysium-connections-model](https://github.com/MurkPrivacy/elysium-connections-model): a research model of how value moves between Hyperliquid, HyperEVM and Murk Privacy on Elysium. Not a working bridge.
+
 ## Contributing
 
 Issues and discussion are welcome, especially ones that find a withdrawal the model gets wrong. Code contributions are not accepted for now. See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md](SECURITY.md). Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
