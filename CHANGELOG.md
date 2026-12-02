@@ -28,7 +28,7 @@ Versions describe the state of the model, not a deployed protocol.
 - JSDoc on note validation, `commitment` and the association set accessors. No behavior change.
 - JSDoc on `isHash`. Glossary entry for leaf index. `docs/ERRORS.md` shows how to catch a rejection.
 - `docs/ERRORS.md` says that a rejection leaves the root, the spent set and the balances as they were.
-- Rebranded from Murk Privacy to Murk Privacy. The package is now `@murkprivacy/shielded-pool-model` and the hash domain tags start with `murkprivacy.model`, so every hash value in the model changes. No logic changed.
+- Rebranded to Murk Privacy. The hash domain tags now start with `murkprivacy.model`, so every hash value in the model changes. No logic changed.
 
 ## [0.1.0] - 2026-10-28
 
